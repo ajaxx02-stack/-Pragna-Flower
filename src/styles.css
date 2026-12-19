@@ -268,3 +268,75 @@ body,
     margin-top: 18px;
   }
 }
+/* ===== COMPLETE FRIENDSHIP MESSAGE FIX ===== */
+
+.friendship-reveal {
+  position: absolute;
+  z-index: 30;
+  top: auto;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(94%, 850px);
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 20px;
+  text-align: center;
+  pointer-events: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #d68fa7 transparent;
+}
+
+.friendship-extra {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+
+  margin: 24px auto 10px;
+  padding: 24px;
+
+  border: 1px solid rgba(255, 190, 220, 0.4);
+  border-radius: 22px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(75, 22, 49, 0.94),
+    rgba(25, 8, 22, 0.96)
+  );
+
+  box-shadow: 0 0 35px rgba(255, 105, 180, 0.18);
+}
+
+.friendship-extra h2 {
+  color: #ffd2e5;
+  font-family: "Palatino Linotype", Georgia, serif;
+  font-size: clamp(21px, 3vw, 30px);
+  font-style: italic;
+  margin-bottom: 18px;
+  text-shadow: 0 0 15px rgba(255, 150, 195, 0.5);
+}
+
+.friendship-extra p {
+  color: #fff0f7;
+  font-family: "Palatino Linotype", Georgia, serif;
+  font-size: clamp(14px, 1.8vw, 18px);
+  line-height: 1.9;
+  letter-spacing: 0.3px;
+}
+
+@media (max-width: 600px) {
+  .friendship-reveal {
+    width: 96%;
+    bottom: 5px;
+    padding: 12px;
+  }
+
+  .friendship-extra {
+    padding: 17px;
+    margin-top: 18px;
+  }
+}
