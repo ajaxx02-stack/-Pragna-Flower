@@ -12,24 +12,25 @@ export default function App() {
   const [playId, setPlayId] = useState(0)
   const [showMessage, setShowMessage] = useState(false)
   const [showIntro, setShowIntro] = useState(true)
-const flowerAudio = useRef(null)
+  const flowerAudio = useRef(null)
+
   const handleBloomComplete = useCallback(() => {
     setShowMessage(true)
   }, [])
 
   const handleIntroComplete = useCallback(() => {
-  const audio = flowerAudio.current
+    const audio = flowerAudio.current
 
-  if (audio) {
-    audio.currentTime = 0
-    audio.volume = 0.45
-    audio.play().catch((error) => {
-      console.log('Audio playback failed:', error)
-    })
-  }
+    if (audio) {
+      audio.currentTime = 0
+      audio.volume = 0.45
+      audio.play().catch((error) => {
+        console.log('Audio playback failed:', error)
+      })
+    }
 
-  setShowIntro(false)
-}, [])
+    setShowIntro(false)
+  }, [])
 
   useEffect(() => {
     loadFonts().then((stacks) => {
@@ -63,12 +64,12 @@ const flowerAudio = useRef(null)
   return (
     <main className="flower-page">
       <audio
-  ref={flowerAudio}
- src={`${import.meta.env.BASE_URL}audio/flower-music.mp3`}
-  preload="auto"
-/>
-      <div className="flower-stage">
+        ref={flowerAudio}
+        src={`${import.meta.env.BASE_URL}audio/flower-music.mp3`}
+        preload="auto"
+      />
 
+      <div className="flower-stage">
         {showIntro ? (
           <PandaIntro onComplete={handleIntroComplete} />
         ) : (
@@ -99,6 +100,7 @@ const flowerAudio = useRef(null)
 
             {showMessage && (
               <div className="friendship-reveal">
+
                 <p className="friendship-main">
                   Some people are flowers. But You are my entire garden Diii
                   Pragnaaa Cutieeee 🌷🌸🥹🫂
@@ -108,11 +110,32 @@ const flowerAudio = useRef(null)
                   And no matter where life takes us, I wanna be your
                   best friend forever dii mireee 🫶🏻♾️💗🌍✨
                 </p>
+
+                <div className="friendship-extra">
+                  <h2>
+                    ♡ A Chapter I'll Never Rewrite ♡
+                  </h2>
+
+                  <p>
+                    Of all the chapters in my life, the one where you
+                    showed up and became my best friend is the one I
+                    would never rewrite.
+
+                    It changed how I saw myself, how I handled hard
+                    days, and how deeply I believed in love that stays.
+
+                    You filled that space with laughter, loyalty, and
+                    a presence that feels like home.
+
+                    My story would not be the same without you in it.
+                    Not even close. ♡
+                  </p>
+                </div>
+
               </div>
             )}
           </>
         )}
-
       </div>
     </main>
   )
