@@ -3,7 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 
 function Panda() {
-  const { scene } = useGLTF('/models/panda.glb')
+ const { scene } = useGLTF(`${import.meta.env.BASE_URL}models/panda.glb`)
   const panda = useRef()
 
   useFrame((state) => {
@@ -135,4 +135,4 @@ export default function PandaIntro({ onComplete }) {
   )
 }
 
-useGLTF.preload('/models/panda.glb')
+useGLTF.preload(`${import.meta.env.BASE_URL}models/panda.glb`)

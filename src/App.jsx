@@ -64,7 +64,7 @@ const flowerAudio = useRef(null)
     <main className="flower-page">
       <audio
   ref={flowerAudio}
-  src="/audio/flower-music.mp3"
+ src={`${import.meta.env.BASE_URL}audio/flower-music.mp3`}
   preload="auto"
 />
       <div className="flower-stage">
