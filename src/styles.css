@@ -1,0 +1,270 @@
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #070306;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  max-width: none;
+  border: none;
+  text-align: initial;
+  display: block;
+}
+
+.flower-page {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #070306;
+}
+
+.flower-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #070306;
+}
+
+.flower-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+/* Pragna friendship message */
+
+.friendship-reveal {
+  position: absolute;
+  z-index: 10;
+  bottom: clamp(18px, 4vh, 42px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, 760px);
+  text-align: center;
+  pointer-events: none;
+  animation: friendshipAppear 3s ease forwards;
+}
+
+.friendship-main {
+  color: #fff4fa;
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 2.3vw, 25px);
+  line-height: 1.5;
+  text-shadow: 0 0 14px rgba(255, 150, 195, 0.55);
+  margin-bottom: 12px;
+}
+
+.friendship-second {
+  color: #f8dce9;
+  font-family: Georgia, serif;
+  font-size: clamp(13px, 1.7vw, 17px);
+  line-height: 1.6;
+  text-shadow: 0 0 12px rgba(255, 150, 195, 0.4);
+}
+
+@keyframes friendshipAppear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .friendship-reveal {
+    width: 92%;
+    bottom: 16px;
+  }
+}
+.friendship-main {
+  color: #fff0f7;
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(19px, 2.6vw, 29px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.6;
+  letter-spacing: 0.4px;
+  text-shadow:
+    0 0 10px rgba(255, 160, 200, 0.5),
+    0 0 24px rgba(255, 120, 180, 0.2);
+  margin-bottom: 18px;
+}
+
+.friendship-second {
+  color: #f8dce9;
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(15px, 1.9vw, 19px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.6px;
+  text-shadow: 0 0 12px rgba(255, 150, 195, 0.4);
+}
+/* ===== PRAGNA WELCOME SCREEN ===== */
+
+.welcome-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 5% 8%;
+  background:
+    radial-gradient(circle at 75% 45%, #fce5e9 0%, transparent 42%),
+    linear-gradient(120deg, #fff8f3, #fbeef0, #fff6ee);
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  width: 52%;
+  max-width: 650px;
+  animation: welcomeAppear 1.2s ease both;
+}
+
+.welcome-eyebrow {
+  color: #a58a88;
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-family: Georgia, serif;
+}
+
+.welcome-content h1 {
+  margin: 25px 0;
+  color: #554448;
+  font-family: "Palatino Linotype", Georgia, serif;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.welcome-content h1 span {
+  color: #d68fa7;
+  font-style: italic;
+}
+
+.welcome-content p {
+  color: #897579;
+  font-family: Georgia, serif;
+  font-size: clamp(16px, 1.8vw, 21px);
+  line-height: 1.8;
+  max-width: 420px;
+}
+
+.welcome-button {
+  margin-top: 28px;
+  padding: 17px 30px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(110deg, #d99bb0, #c982a0);
+  color: white;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(201, 130, 160, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.welcome-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(201, 130, 160, 0.4);
+}
+
+.welcome-footer {
+  margin-top: 55px;
+  color: #b39b9d;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.welcome-panda {
+  width: 48%;
+  height: 85%;
+  animation: pandaAppear 1.5s ease both;
+}
+
+.welcome-panda canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+@keyframes welcomeAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pandaAppear {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+  .welcome-screen {
+    flex-direction: column;
+    justify-content: center;
+    padding: 25px 20px;
+    text-align: center;
+  }
+
+  .welcome-content {
+    width: 100%;
+    order: 2;
+  }
+
+  .welcome-content h1 {
+    font-size: 48px;
+    margin: 12px 0;
+  }
+
+  .welcome-content p {
+    margin: 10px auto;
+    font-size: 15px;
+  }
+
+  .welcome-panda {
+    width: 100%;
+    height: 45%;
+    order: 1;
+  }
+
+  .welcome-footer {
+    margin-top: 25px;
+  }
+
+  .welcome-button {
+    margin-top: 18px;
+  }
+}
